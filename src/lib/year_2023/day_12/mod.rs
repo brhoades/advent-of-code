@@ -162,14 +162,13 @@ impl PlannedComboFinder {
                         last_broken = Some(idx);
                     }
                 }
-                Tile::Spring => {
-                    if first_spring.is_none() {
+                Tile::Spring
+                    if first_spring.is_none() => {
                         if first_spring.is_none() {
                             first_spring = Some(idx);
                         }
                         last_spring = Some(idx);
                     }
-                }
                 _ => (),
             }
         }

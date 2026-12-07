@@ -83,7 +83,7 @@ pub fn traverse_parallel(map: &Map, dirs: &mut Directions, start: Vec<&str>) -> 
     let mut next = vec![""; curs.len()];
     let mut cycles = vec![0; curs.len()];
 
-    while cycles.iter().any(|c| *c == 0) {
+    while cycles.contains(&0) {
         let dir = dirs.next().unwrap();
         cnt += 1;
 

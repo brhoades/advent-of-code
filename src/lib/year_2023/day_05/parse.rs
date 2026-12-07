@@ -99,15 +99,13 @@ mod test {
     fn test_parse() {
         let a: Almanac = EXAMPLE_1.parse().unwrap();
         assert_eq!(vec![79, 14, 55, 13], a.seeds);
-        for (k, v) in vec![
-            ("seed", "soil"),
+        for (k, v) in [("seed", "soil"),
             ("soil", "fertilizer"),
             ("fertilizer", "water"),
             ("water", "light"),
             ("light", "temperature"),
             ("temperature", "humidity"),
-            ("humidity", "location"),
-        ] {
+            ("humidity", "location")] {
             assert_eq!(
                 v,
                 a.headers

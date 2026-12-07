@@ -94,7 +94,7 @@ impl FromStr for Map {
             })
             .collect::<Result<Vec<_>>>()?;
 
-        let m = NMap::<Tile>::new(data.get(0).unwrap().len(), data.len());
+        let m = NMap::<Tile>::new(data.first().unwrap().len(), data.len());
 
         // populate m by zipping it together with ourself
         let data_source = data.into_iter().rev().enumerate().flat_map(|(y, row)| {

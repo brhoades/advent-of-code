@@ -79,7 +79,7 @@ impl Map {
             }
         }
 
-        minc.and_then(|min| maxc.map(|max| (min, max)))
+        minc.zip(maxc)
     }
 
     pub fn height(&self) -> usize {

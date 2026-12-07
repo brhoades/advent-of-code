@@ -68,7 +68,7 @@ pub fn run(input: String) -> Result<()> {
 
 /// do a round of item calculations with passed monkies
 fn monkey_a_round(
-    monkies: &mut Vec<Monkey>,
+    monkies: &mut [Monkey],
     worry_divisor: Option<u32>,
     worry_modulus: Option<u32>,
 ) {
@@ -80,7 +80,7 @@ fn monkey_a_round(
                 m.test_decision,
                 m.test_divisor,
                 m.op.clone(),
-                m.items.drain(..).collect::<Vec<_>>(), // avoid double mutable borrow
+                std::mem::take(&mut m.items), // avoid double mutable borrow
             )
         };
 
@@ -295,7 +295,7 @@ Monkey 3:
 
     let mut monkies = parse_monkies(input).unwrap();
 
-    let m = monkies.get(0).unwrap();
+    let m = monkies.first().unwrap();
     assert_eq!(vec![79, 98], m.items);
     assert_eq!(Op::Multiply(Operand::Old, Operand::Num(19)), m.op);
     assert_eq!(23, m.test_divisor);
@@ -346,7 +346,7 @@ Monkey 3:
 }
 
 #[cfg(test)]
-fn assert_monkey_items_eq(expected: Vec<Vec<u32>>, monkies: &Vec<Monkey>) {
+fn assert_monkey_items_eq(expected: Vec<Vec<u32>>, monkies: &[Monkey]) {
     assert_eq!(expected.len(), monkies.len());
     for (monkey, expected_items) in monkies.iter().zip(expected.iter()) {
         assert_eq!(

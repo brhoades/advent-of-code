@@ -1,6 +1,5 @@
 use std::cmp::{max, min};
 use std::collections::HashSet;
-use std::iter::repeat;
 use std::str::FromStr;
 
 use anyhow::{bail, Error, Result};
@@ -9,20 +8,16 @@ pub fn run(input: String) -> Result<()> {
     let orders = parse_orders(&input)?;
     let mut m = Map::new(1);
 
-    // println!("{}", m);
     for o in &orders {
         m.execute(*o);
-        // println!("{}", m);
     }
 
     println!("visited: {}", m.visited.len());
 
     let mut m = Map::new(9);
 
-    // println!("{}", m);
     for o in orders {
         m.execute(o);
-        // println!("{}", m);
     }
 
     println!("visited, pt 2: {}", m.visited.len());
@@ -58,7 +53,7 @@ impl Map {
         }
 
         Self {
-            knots: repeat(Coordinate::new(0, 0)).take(knots + 1).collect(),
+            knots: std::iter::repeat_n(Coordinate::new(0, 0), knots + 1).collect(),
             visited: HashSet::new(),
         }
     }
@@ -196,7 +191,7 @@ fn parse_orders(input: &str) -> Result<Vec<Order>> {
         .map(|orders| {
             orders
                 .into_iter()
-                .flat_map(|(o, cnt)| repeat(o).take(cnt as usize))
+                .flat_map(|(o, cnt)| std::iter::repeat_n(o, cnt as usize))
                 .collect()
         })
 }

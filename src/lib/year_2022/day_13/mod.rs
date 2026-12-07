@@ -95,7 +95,7 @@ fn parse_input(input: &str) -> Result<Vec<Value>> {
         .collect::<Result<Vec<_>>>()
 }
 
-fn indices_sum(lines: &Vec<Value>) -> Result<usize> {
+fn indices_sum(lines: &[Value]) -> Result<usize> {
     let mut sum = 0;
     for i in (0..(lines.len() - 1)).step_by(2) {
         let l = &lines[i];

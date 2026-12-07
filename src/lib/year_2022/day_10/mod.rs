@@ -131,7 +131,7 @@ impl Computer {
 }
 
 fn should_sample(c: &usize) -> bool {
-    *c >= 20 && *c <= 220 && (*c - 20) % 40 == 0
+    *c >= 20 && *c <= 220 && (*c - 20).is_multiple_of(40)
 }
 
 #[test]

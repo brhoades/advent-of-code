@@ -114,7 +114,7 @@ impl Map {
             .collect();
 
         for x in self.left.0..self.dimensions.0 {
-            if nodes.get(&(x, y)).is_some() {
+            if nodes.contains(&(x, y)) {
                 continue;
             }
 

@@ -10,7 +10,7 @@ pub fn run(input: String) -> Result<()> {
         .iter()
         .map(|(record_dur, record_dist)| {
             simulation(*record_dur)
-                .filter(|(_, dist)| dist > &&record_dist)
+                .filter(|(_, dist)| dist > record_dist)
                 .count() as u64
         })
         .product();
