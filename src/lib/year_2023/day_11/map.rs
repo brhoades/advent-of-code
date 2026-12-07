@@ -73,33 +73,6 @@ impl Map {
             self.width += count;
         }
     }
-
-    #[cfg(test)]
-    // returns a Map which dislays with the galaxies numbered
-    pub fn numbered(&self) -> NumberedMap<'_> {
-        NumberedMap(self)
-    }
-}
-
-pub struct NumberedMap<'a>(&'a Map);
-
-impl fmt::Display for NumberedMap<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut cnt = 1;
-        for y in 0..self.0.height {
-            for x in 0..self.0.width {
-                if self.0.get(x, y) {
-                    write!(f, "{cnt}")?;
-                    cnt += 1;
-                } else {
-                    write!(f, ".")?;
-                }
-            }
-            writeln!(f)?;
-        }
-
-        Ok(())
-    }
 }
 
 impl std::ops::Deref for Map {
@@ -170,6 +143,34 @@ impl FromStr for Map {
 mod tests {
     use super::super::tests::*;
     use super::*;
+
+    impl super::Map {
+        // returns a Map which dislays with the galaxies numbered
+        pub fn numbered(&self) -> tests::NumberedMap<'_> {
+            tests::NumberedMap(self)
+        }
+    }
+
+    pub struct NumberedMap<'a>(&'a Map);
+
+    impl fmt::Display for NumberedMap<'_> {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            let mut cnt = 1;
+            for y in 0..self.0.height {
+                for x in 0..self.0.width {
+                    if self.0.get(x, y) {
+                        write!(f, "{cnt}")?;
+                        cnt += 1;
+                    } else {
+                        write!(f, ".")?;
+                    }
+                }
+                writeln!(f)?;
+            }
+
+            Ok(())
+        }
+    }
 
     #[test]
     fn test_parse() {

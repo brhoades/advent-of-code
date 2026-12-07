@@ -4,4 +4,3 @@ pub enum Value {
     Num(u8),
 }
 
-pub use Value::*;

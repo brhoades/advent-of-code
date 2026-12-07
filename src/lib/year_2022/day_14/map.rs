@@ -36,7 +36,7 @@ impl Map {
         self.data.resize(width, height)
     }
 
-    pub fn iter_rows(&self) -> std::slice::Iter<Vec<Tile>> {
+    pub fn iter_rows(&self) -> std::slice::Iter<'_, Vec<Tile>> {
         self.data.iter_rows()
     }
 

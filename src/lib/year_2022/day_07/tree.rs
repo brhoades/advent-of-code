@@ -142,7 +142,7 @@ impl Node {
     }
 
     /// iter iterates through this node's children
-    pub fn iter(&self) -> NodeIter {
+    pub fn iter(&self) -> NodeIter<'_> {
         NodeIter {
             path: self.path.clone(),
             iter: self.children.iter(),

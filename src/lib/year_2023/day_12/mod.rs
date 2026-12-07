@@ -12,8 +12,6 @@ use std::rc::Rc;
 pub fn run(input: String) -> Result<()> {
     let mut rows: Rows = input.parse()?;
 
-    // println!("total combinations: {}", rows.total_combinations());
-
     print!("unfolding... ");
     rows.unfold();
     println!("done");
@@ -56,6 +54,7 @@ impl Rows {
     }
 }
 
+#[allow(dead_code)] // previous iteration
 struct BruteComboFinder {
     tiles: Vec<Tile>,
     seq: Vec<usize>,
@@ -241,15 +240,6 @@ impl PlannedComboFinder {
         sum
     }
 
-    // basics--- can this still work out?
-    fn is_possible(&self) -> bool {
-        if !self.seq.is_empty() && self.tiles.is_empty() {
-            return false;
-        }
-
-        self.seq.iter().sum::<usize>() <= self.tiles.iter().filter(|t| **t != Tile::Spring).count()
-    }
-
     // clones this struct and solves it as a subproblem, reading from the cache if possible.
     fn solve_subproblem(&mut self) -> usize {
         if let Some(res) = self
@@ -426,7 +416,7 @@ mod tests {
         .map(|(s, c)| (s.parse::<RowSpec>().unwrap(), c))
         .enumerate();
 
-        for (i, (mut row, expected)) in rows {
+        for (i, (row, expected)) in rows {
             println!(
                 "========================\nROW #{}\n========================",
                 i + 1

@@ -100,10 +100,6 @@ impl RowSpec {
             .take(self.seq.len() * 5)
             .collect();
     }
-
-    pub fn count(&self, tile: Tile) -> usize {
-        self.tiles.iter().filter(|t| **t == tile).count()
-    }
 }
 
 #[derive(Debug, Deref, DerefMut)]

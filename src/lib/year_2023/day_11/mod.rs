@@ -18,10 +18,12 @@ pub fn run(input: String) -> Result<()> {
     Ok(())
 }
 
+#[allow(dead_code)]
 trait ShortestPath {
     fn shortest_path(&self, from: Coord, to: Coord) -> usize;
 }
 
+#[allow(dead_code)] // prior iteration
 struct Brute {}
 
 impl ShortestPath for Brute {

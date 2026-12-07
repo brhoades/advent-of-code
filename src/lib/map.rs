@@ -83,7 +83,7 @@ impl<T> Map<T> {
             })
     }
 
-    pub fn iter_rows(&self) -> std::slice::Iter<Vec<T>> {
+    pub fn iter_rows(&self) -> std::slice::Iter<'_, Vec<T>> {
         self.data.iter()
     }
 }
