@@ -67,11 +67,7 @@ pub fn run(input: String) -> Result<()> {
 }
 
 /// do a round of item calculations with passed monkies
-fn monkey_a_round(
-    monkies: &mut [Monkey],
-    worry_divisor: Option<u32>,
-    worry_modulus: Option<u32>,
-) {
+fn monkey_a_round(monkies: &mut [Monkey], worry_divisor: Option<u32>, worry_modulus: Option<u32>) {
     for i in 0..monkies.len() {
         let (dec, test, op, items) = {
             let m = monkies.get_mut(i).unwrap();

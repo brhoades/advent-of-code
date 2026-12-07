@@ -3,4 +3,3 @@ pub enum Value {
     List(Vec<Value>),
     Num(u8),
 }
-

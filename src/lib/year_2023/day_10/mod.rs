@@ -110,7 +110,9 @@ impl InteriorSpace for Map {
         // None values in the direction map.
         let faces = MainPipeLoopFaces(faces);
 
-        let mut tkmap = DepthFirstVisited::distance_map(self).keys().map(|coord| {
+        let mut tkmap = DepthFirstVisited::distance_map(self)
+            .keys()
+            .map(|coord| {
                 (
                     coord.to_owned(),
                     TileKind::MainLoop(*self.get(coord.0, coord.1).unwrap().value()),
@@ -161,15 +163,7 @@ impl std::fmt::Display for MainPipeLoopFaces {
             .unwrap_or_default();
         for y in (0..=height).rev() {
             for x in 0..=width {
-                write!(
-                    f,
-                    "{}",
-                    if self.0.contains(&(x, y)) {
-                        "X"
-                    } else {
-                        "."
-                    }
-                )?;
+                write!(f, "{}", if self.0.contains(&(x, y)) { "X" } else { "." })?;
             }
             writeln!(f)?;
         }
