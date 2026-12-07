@@ -64,6 +64,7 @@ fn main() -> Result<()> {
         (2023, 12) => year_2023::day_12::run(input),
         (2026, 1) => year_2026::day_01::run(input),
         (2026, 2) => year_2026::day_02::run(input),
+        (2026, 3) => year_2026::day_03::run(input),
         (2022..=2023, _) | (2026, _) => bail!("unknown problem number {}", opt.problem),
         (_, _) => bail!("unkown year {}", opt.year),
     }
