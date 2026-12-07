@@ -1,4 +1,4 @@
-use advent_of_code::{prelude::*, year_2022, year_2023};
+use advent_of_code::{prelude::*, year_2022, year_2023, year_2026};
 
 use std::fs::read_to_string;
 use std::path::PathBuf;
@@ -62,7 +62,8 @@ fn main() -> Result<()> {
         (2023, 10) => year_2023::day_10::run(input),
         (2023, 11) => year_2023::day_11::run(input),
         (2023, 12) => year_2023::day_12::run(input),
-        (2023, _) | (2022, _) => bail!("unknown problem number {}", opt.problem),
+        (2026, 1) => year_2026::day_01::run(input),
+        (2022..=2023, _) | (2026, _) => bail!("unknown problem number {}", opt.problem),
         (_, _) => bail!("unkown year {}", opt.year),
     }
 }

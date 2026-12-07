@@ -5,6 +5,7 @@ pub mod map;
 pub mod neighbor_map;
 pub mod year_2022;
 pub mod year_2023;
+pub mod year_2026;
 
 pub mod prelude {
     #[cfg(test)]
