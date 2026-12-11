@@ -348,7 +348,7 @@ impl<'a> Simulation<'a> {
         let p = self.players.get_mut(player).unwrap();
         let action = Action::mv(player, p.pos.name.clone(), to.clone());
 
-        trace!("{}", &action);
+        trace!("{}", action);
         self.actions.push(action);
         p.pos = self
             .graph
@@ -361,7 +361,7 @@ impl<'a> Simulation<'a> {
         let p = self.players.get_mut(player).unwrap();
         let action = Action::stay(player, p.pos.name.clone());
 
-        trace!("{}", &action);
+        trace!("{}", action);
         self.actions.push(action);
         p.done = true;
     }
@@ -370,7 +370,7 @@ impl<'a> Simulation<'a> {
         let p = self.players.get_mut(player).unwrap();
         let action = Action::open(player, p.pos.name.clone());
 
-        trace!("{}", &action);
+        trace!("{}", action);
         self.actions.push(action);
 
         self.cum_rate += p.pos.rate;
