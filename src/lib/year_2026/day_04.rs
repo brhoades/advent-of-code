@@ -70,7 +70,7 @@ pub fn run(input: String) -> Result<()> {
     let sum: usize = barcodes
         .iter()
         .map(|bc| {
-            sliding_pattern_scan(&bc)
+            sliding_pattern_scan(bc)
                 .map(|v| v.len())
                 .unwrap_or_default()
         })
@@ -109,14 +109,14 @@ fn scan_for_pattern(barcode: &Barcode, pat: &mut [Color]) -> bool {
     use Color::*;
 
     let mut j = 0; // pat
-    for i in 0..barcode.0.len() {
-        match (barcode.0[i], pat[j]) {
+    for bccolor in &barcode.0 {
+        match (bccolor, pat[j]) {
             (Unknown, _) => (), // fine, can be anything
             (bccolor, Unknown) => {
                 // pattern must be the barcode color
-                pat[j] = bccolor;
+                pat[j] = *bccolor;
             }
-            (bccolor, patcolor) if bccolor == patcolor => (),
+            (bccolor, patcolor) if bccolor == &patcolor => (),
             (_, _) => {
                 // println!(
                 //     "\t{:?} at bc idx {i} does not equal pattern {:?} at idx {j}",

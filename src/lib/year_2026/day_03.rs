@@ -220,9 +220,9 @@ mod tests {
                 };
                 print!("{idx}");
             }
-            println!("");
+            println!();
         }
-        println!("");
+        println!();
     }
 
     #[test]
